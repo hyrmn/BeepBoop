@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"io"
 	"os"
@@ -10,9 +11,12 @@ import (
 )
 
 func main() {
+	hex := flag.Bool("hex", false, "encode as hexadecimal (two digits per byte)")
+	oct := flag.Bool("oct", false, "encode as octal (three digits per byte)")
+	flag.Parse()
 	var input string
-	if len(os.Args) > 1 {
-		input = strings.Join(os.Args[1:], " ")
+	if flag.NArg() > 0 {
+		input = strings.Join(flag.Args(), " ")
 	} else {
 		read, err := io.ReadAll(os.Stdin)
 		if err != nil {
@@ -21,5 +25,15 @@ func main() {
 		}
 		input = strings.TrimRight(string(read), "\r\n")
 	}
-	fmt.Println(convert.TextToBinary(input))
+	switch {
+	case *hex && *oct:
+		fmt.Fprintln(os.Stderr, "t2b: -hex and -oct are mutually exclusive")
+		os.Exit(1)
+	case *hex:
+		fmt.Println(convert.TextToHex(input))
+	case *oct:
+		fmt.Println(convert.TextToOctal(input))
+	default:
+		fmt.Println(convert.TextToBinary(input))
+	}
 }
