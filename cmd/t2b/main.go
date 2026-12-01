@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"beepboop/internal/convert"
+	"github.com/hyrmn/BeepBoop/internal/convert"
 )
 
 func main() {

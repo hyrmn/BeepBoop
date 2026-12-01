@@ -15,6 +15,15 @@ go build -o bin/t2b ./cmd/t2b
 go build -o bin/b2t ./cmd/b2t
 ```
 
+With Go 1.27 or newer, install the latest release directly:
+
+```
+go install github.com/hyrmn/BeepBoop/cmd/t2b@latest
+go install github.com/hyrmn/BeepBoop/cmd/b2t@latest
+```
+
+The binaries land in the directory reported by `go env GOBIN` (or `$GOPATH/bin`). Note that `go install` is the modern form of the old `go get`: since Go 1.18, `go get` only manages dependencies and can no longer install binaries.
+
 Prebuilt binaries for Linux, macOS, and Windows (amd64 and arm64) are attached to GitHub Releases whenever a `v*` tag is pushed.
 
 ## Usage
