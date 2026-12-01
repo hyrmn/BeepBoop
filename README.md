@@ -83,7 +83,7 @@ Notes:
 
 ## Development
 
-The Makefile provides these targets: `build`, `test`, `fmt`, `vet`, and `clean`. Run `go test ./...` to execute the unit tests. CI runs the suite on every push and cross-compiles for linux, darwin, and windows on amd64 and arm64.
+The Makefile provides these targets: `build`, `test`, `fuzz`, `fmt`, `vet`, and `clean`. Run `go test ./...` to execute the unit tests, which include the fuzzers' seed corpus. `make fuzz` fuzzes the converters for 30 seconds per target; a scheduled CI workflow repeats that weekly with `-race` and can also be triggered manually. CI also runs the suite on every push and cross-compiles for linux, darwin, and windows on amd64 and arm64.
 
 ## License
 

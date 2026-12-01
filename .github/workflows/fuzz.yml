@@ -1,0 +1,27 @@
+name: Fuzz
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Fuzz decoders against model
+        run: go test -race -fuzz=FuzzDecodeMatchesModel -fuzztime=60s ./internal/convert
+
+      - name: Fuzz encode round trips
+        run: go test -race -fuzz=FuzzEncodeRoundTrip -fuzztime=60s ./internal/convert

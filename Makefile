@@ -1,4 +1,4 @@
-.PHONY: all build test fmt vet clean
+.PHONY: all build test fuzz fmt vet clean
 
 all: build
 
@@ -8,6 +8,10 @@ build:
 
 test:
 	go test -race ./...
+
+fuzz:
+	go test -fuzz=FuzzDecodeMatchesModel -fuzztime=30s ./internal/convert
+	go test -fuzz=FuzzEncodeRoundTrip -fuzztime=30s ./internal/convert
 
 fmt:
 	gofmt -s -w .
